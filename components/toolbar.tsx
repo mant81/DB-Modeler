@@ -13,6 +13,7 @@ interface ToolbarProps {
   showCode: boolean
   onExport: () => void
   onExportSVG: () => void
+  onExportPDF: () => void
   onImport: (event: React.ChangeEvent<HTMLInputElement>) => void
   onShare: () => void
   isSharing: boolean
@@ -24,6 +25,7 @@ export function Toolbar({
   showCode,
   onExport,
   onExportSVG,
+  onExportPDF,
   onImport,
   onShare,
   isSharing,
