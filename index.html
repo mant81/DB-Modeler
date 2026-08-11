@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DB Modeler</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">DB</div>
+          <div>
+            <h1>DB Modeler</h1>
+            <p>스키마를 입력하면 다이어그램으로 변환됩니다</p>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-label="작업 도구">
+          <button id="renderBtn" class="primary-btn" type="button">렌더</button>
+          <button id="toggleEditorBtn" type="button">접기</button>
+          <button id="sampleBtn" type="button">샘플</button>
+          <button id="clearBtn" type="button">초기화</button>
+        </div>
+
+        <label class="editor-label" for="schemaEditor">DBML 스타일 입력</label>
+        <div id="schemaEditor" class="schema-editor"></div>
+
+        <div class="help">
+          <strong>지원 문법</strong>
+          <span>Table users { id int [pk] }</span>
+          <span>Ref: posts.user_id &gt; users.id</span>
+          <span>필드 옵션: [pk], [unique], [not null]</span>
+        </div>
+        <div id="resizeHandle" class="resize-handle" title="에디터 폭 조절"></div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <h2>Diagram</h2>
+            <p id="statusText">준비 완료</p>
+          </div>
+          <div class="view-actions">
+            <button id="openEditorBtn" class="open-editor-btn" type="button">에디터</button>
+          </div>
+        </header>
+
+        <section class="canvas-wrap" aria-label="ERD 캔버스">
+          <svg id="relationLayer"></svg>
+          <div id="canvas" class="canvas"></div>
+          <div id="emptyState" class="empty-state">
+            <h3>모델을 렌더링하세요</h3>
+            <p>왼쪽 입력창의 스키마를 수정하면 테이블과 관계선이 바로 표시됩니다.</p>
+          </div>
+          <div class="canvas-tools left-tools" aria-label="캔버스 보기 도구">
+            <button id="zoomOutBtn" type="button" title="축소">-</button>
+            <button id="zoomResetBtn" class="zoom-value" type="button" title="원래 크기">100%</button>
+            <button id="zoomInBtn" type="button" title="확대">+</button>
+            <span class="tool-divider"></span>
+            <button id="fitViewBtn" type="button" title="화면에 맞춤">⛶</button>
+            <button id="panModeBtn" class="active-tool" type="button" title="이동">✋</button>
+          </div>
+          <div class="canvas-tools right-tools" aria-label="캔버스 편집 도구">
+            <button type="button" title="관계 보기">⌘</button>
+            <button type="button" title="선택">⌗</button>
+            <button type="button" title="격자">#</button>
+            <button type="button" title="검색">⌕</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="vendor/monaco-editor/vs/loader.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
